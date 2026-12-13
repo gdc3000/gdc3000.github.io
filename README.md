@@ -1,63 +1,16 @@
-# Astro Starter Kit: Blog
+# geoffcoyner.com
 
-```sh
-npm create astro@latest -- --template blog
-```
+Source for [geoffcoyner.com](https://geoffcoyner.com), built with [Astro](https://astro.build). GitHub Actions deploys it to GitHub Pages on every push to `main`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-Features:
+| Command | Action |
+| :-- | :-- |
+| `npm install` | Installs dependencies and points git at `.githooks/` |
+| `npm run dev` | Starts the dev server at `localhost:4321` |
+| `npm run build` | Builds the site to `dist/` |
+| `npm run strip-image -- <file>` | Removes EXIF, GPS, and other metadata from an image |
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Commit guard
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+`.githooks/` runs `scripts/site_guard.py` on every commit. It blocks a commit when the author email, a staged file or file name, or the message contains a private term. It also blocks images that carry metadata and any file that still holds copy marked as a stand-in. The term files live outside the repo, and local git config names each one (`git config --add siteguard.terms <path>`). With none configured, every commit blocks. Each clone commits as the GitHub noreply address (`git config user.email 28905347+gdc3000@users.noreply.github.com`).

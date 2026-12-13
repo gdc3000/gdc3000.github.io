@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TOPICS } from '../consts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: CollectionEntry<'writing'>[];
+	showDescription?: boolean;
+}
+
+const { posts, showDescription = false } = Astro.props;
+---
+
+<ul>
+	{
+		posts.map((post) => (
+			<li>
+				<a href={`/writing/${post.id}/`}>{post.data.title}</a>
+				<span class="meta-line">
+					{post.data.topics.map((topic) => TOPICS[topic]).join(', ')}
+					{' · '}
+					<FormattedDate date={post.data.pubDate} />
+				</span>
+				{showDescription && <p>{post.data.description}</p>}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	li {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		column-gap: 1.5rem;
+		align-items: baseline;
+		padding: 0.8rem 0;
+		border-top: 1px solid var(--rule);
+	}
+	li:last-child {
+		border-bottom: 1px solid var(--rule);
+	}
+	a {
+		color: var(--text);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--accent);
+		text-decoration: underline;
+	}
+	.meta-line {
+		font-family: var(--font-ui);
+		font-size: 0.8125rem;
+		color: var(--muted);
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	p {
+		grid-column: 1 / -1;
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+		font-size: 1rem;
+	}
+	@media (max-width: 30rem) {
+		li {
+			grid-template-columns: 1fr;
+		}
+		.meta-line {
+			order: -1;
+		}
+	}
+</style>

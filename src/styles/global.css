@@ -1,141 +1,184 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
-
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--bg: #fbfaf7;
+	--text: #1d2125;
+	--muted: #5d6670;
+	--rule: #e3e0d8;
+	--accent: #1f5f8b;
+	--code-bg: #f1efe9;
+	--font-body: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+	--font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font-code: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+	--measure: 42rem;
+	--gutter: 1.25rem;
 }
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #15171a;
+		--text: #e4e2dd;
+		--muted: #9aa2ab;
+		--rule: #2b2f35;
+		--accent: #84b9dd;
+		--code-bg: #1f2226;
+	}
+	.astro-code,
+	.astro-code span {
+		color: var(--shiki-dark) !important;
+		background-color: var(--shiki-dark-bg) !important;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
 body {
-	font-family: var(--font-atkinson);
 	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	line-height: 1.65;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
 }
+
 main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+	flex: 1;
+	width: 100%;
+	max-width: var(--measure);
+	margin: 0 auto;
+	padding: 3.5rem var(--gutter) 4rem;
 }
+
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
+h4 {
+	font-family: var(--font-ui);
+	font-weight: 650;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	margin: 2.2em 0 0.6em;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: 2rem;
+	margin-top: 0;
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 1.375rem;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.125rem;
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1rem;
 }
-h5 {
-	font-size: 1.25em;
+
+p,
+ul,
+ol,
+blockquote,
+pre,
+table,
+figure {
+	margin: 0 0 1.25rem;
 }
-strong,
-b {
-	font-weight: 700;
-}
+
 a {
 	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
 }
 a:hover {
-	color: var(--accent);
+	text-decoration-thickness: 2px;
 }
-p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
+
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
 }
+
 code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	font-family: var(--font-code);
+	font-size: 0.85em;
+	background: var(--code-bg);
+	padding: 0.1em 0.3em;
+	border-radius: 3px;
 }
 pre {
-	padding: 1.5em;
-	border-radius: 8px;
+	font-size: 0.85rem;
+	line-height: 1.55;
+	padding: 1rem 1.1rem;
+	border-radius: 6px;
+	overflow-x: auto;
+	border: 1px solid var(--rule);
 }
-pre > code {
-	all: unset;
+pre code {
+	background: none;
+	padding: 0;
+	font-size: inherit;
 }
+
 blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
+	margin-left: 0;
+	padding-left: 1.1rem;
+	border-left: 3px solid var(--rule);
+	color: var(--muted);
 }
+
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid var(--rule);
+	margin: 2.5rem 0;
 }
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+th,
+td {
+	text-align: left;
+	padding: 0.4rem 0.6rem;
+	border-bottom: 1px solid var(--rule);
+}
+
+.meta {
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	color: var(--muted);
 }
 
 .sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
+	position: absolute;
 	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+	border: 0;
+}
+
+@media (max-width: 30rem) {
+	body {
+		font-size: 1.0625rem;
+	}
+	main {
+		padding-top: 2.25rem;
+	}
+	h1 {
+		font-size: 1.65rem;
+	}
 }

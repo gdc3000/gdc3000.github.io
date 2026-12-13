@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import { TOPICS, type Topic } from '../consts';
+
+interface Props {
+	current?: Topic;
+}
+
+const { current } = Astro.props;
+const posts = await getCollection('writing');
+const used = (Object.keys(TOPICS) as Topic[]).filter((topic) =>
+	posts.some((post) => post.data.topics.includes(topic)),
+);
+---
+
+{
+	used.length > 1 && (
+		<nav aria-label="Topics">
+			<a href="/writing/" aria-current={current ? undefined : 'page'}>
+				All
+			</a>
+			{used.map((topic) => (
+				<a href={`/topics/${topic}/`} aria-current={current === topic ? 'page' : undefined}>
+					{TOPICS[topic]}
+				</a>
+			))}
+		</nav>
+	)
+}
+
+<style>
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.1rem;
+		margin: -0.5rem 0 1.75rem;
+		font-family: var(--font-ui);
+		font-size: 0.875rem;
+	}
+	a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	a:hover,
+	a[aria-current='page'] {
+		color: var(--text);
+	}
+	a[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.35em;
+	}
+</style>

@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local only: starter samples, layout fixtures, Claude instructions
+.local/
+src/content/writing/fixtures/
+CLAUDE.local.md
