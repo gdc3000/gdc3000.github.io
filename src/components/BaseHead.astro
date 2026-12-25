@@ -36,3 +36,15 @@ const hasPosts = (await getCollection('writing')).length > 0;
 <meta property="og:description" content={description} />
 {image && <meta property="og:image" content={new URL(image.src, Astro.site)} />}
 <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+
+{/* Cloudflare Web Analytics. The token is public by design. The dev server leaves the script out. */}
+{
+	import.meta.env.PROD && (
+		<script
+			is:inline
+			type="module"
+			src="https://static.cloudflareinsights.com/beacon.min.js"
+			data-cf-beacon={JSON.stringify({ token: '23ecc06ba85241c4901482f99b70ec4a' })}
+		/>
+	)
+}
